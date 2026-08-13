@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fishing Planet fish setup database with searchable bait, lure, rod, reel, line, hook, location and time recommendations.">
+<meta name="theme-color" content="#041017">
+<title>Fishing Planet Angler's Guide — Setup Finder</title>
+<style>
+:root{--bg:#041017;--panel:#0a202b;--text:#f3fbfd;--muted:#8ea9b5;--cyan:#29d8ff;--green:#67e49a;--gold:#ffd166;--line:#194150;--line2:#286276}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 90% -5%,#12445a55,transparent 65%),radial-gradient(700px 500px at -10% 20%,#0f4a5e33,transparent 65%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:42px 42px}
+.wrap{max-width:1450px;margin:auto;padding:0 26px}header{position:sticky;top:0;z-index:20;background:#041017d9;backdrop-filter:blur(22px);border-bottom:1px solid #29d8ff22}
+nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:950}.brand span{color:var(--cyan)}.brand-mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#1ccbea,#087795);box-shadow:0 8px 25px #29d8ff38}nav .links{display:flex;gap:7px}nav .links a{font-size:.85rem;color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:9px}nav .links a:hover{background:#0d2936;color:#fff}
+.hero{padding:72px 0 35px}.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:24px;align-items:stretch}.eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:2.4px;font-weight:900;color:var(--cyan)}
+h1{font-size:clamp(3.1rem,6vw,6.1rem);line-height:.91;letter-spacing:-5px;margin:12px 0 22px}h1 span{color:var(--cyan)}.hero p{max-width:790px;color:var(--muted);font-size:1.06rem}
+.hero-panel{background:linear-gradient(145deg,#103341f2,#061a23f5);border:1px solid var(--line2);border-radius:25px;padding:25px;box-shadow:0 24px 70px #0005}.hero-panel h2{margin:8px 0;font-size:1.55rem}.hero-panel p{font-size:.9rem;margin:7px 0}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}.stat{background:#061a23;border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{display:block;font-size:1.35rem}.stat small{color:var(--muted)}
+section{padding:35px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}.section-head h2{margin:0;font-size:1.8rem;letter-spacing:-1px}.section-head p{margin:4px 0 0;color:var(--muted)}
+
+.search-box{position:relative;min-width:0;z-index:8}.search-suggestions{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:50;background:#071923;border:1px solid #286276;border-radius:12px;box-shadow:0 18px 45px #0008;overflow:hidden;display:none;max-height:320px;overflow-y:auto}.search-suggestion{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border-bottom:1px solid #123441;cursor:pointer}.search-suggestion:last-child{border-bottom:0}.search-suggestion:hover{background:#0d3343}.search-suggestion strong{font-size:.86rem}.search-suggestion small{color:#7f9da8}.search-suggestion mark{background:transparent;color:#29d8ff;font-weight:900}
+#finder>div>div{background:linear-gradient(145deg,#103747,#071d28)!important;border:1px solid #286276!important;box-shadow:0 24px 70px #0005!important}.finder-main{background:linear-gradient(135deg,#0d3343,#091e29)!important;border:1px solid #286276!important}.finder-item{background:#061923!important;border-color:#1b4656!important}.finder-item b{color:#73e8ff!important}
+.controls{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:9px;margin:20px 0 10px}.input,.select{width:100%;background:#061923;color:var(--text);border:1px solid var(--line);padding:12px 13px;border-radius:11px;outline:none;transition:.2s}.input:focus,.select:focus{border-color:#2e9dbc;box-shadow:0 0 0 3px #29d8ff14}
+.count{color:var(--muted);font-size:.82rem;margin:7px 0 13px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:17px;background:#061923;box-shadow:0 24px 70px #0005}.table{width:100%;border-collapse:separate;border-spacing:0;min-width:1250px}.table thead{display:table-header-group}.table tbody{display:table-row-group}.table th{position:static;background:#0b2936;color:#8deaff;text-align:left;font-size:.66rem;text-transform:uppercase;letter-spacing:.8px;padding:12px;border-bottom:1px solid var(--line2);z-index:3}.table th:first-child{border-top-left-radius:16px}.table th:last-child{border-top-right-radius:16px}.table td{padding:13px 12px;border-bottom:1px solid #123441;vertical-align:top;font-size:.82rem}.table tr:hover{background:#0a2633}.fish{font-weight:900}.sub{color:var(--muted);font-size:.71rem;margin-top:3px}.good{color:var(--green);font-weight:750}.time{color:var(--gold);font-weight:750}.pill{display:inline-block;border:1px solid #25566a;border-radius:999px;padding:3px 7px;color:#a8ebf8;font-size:.67rem;background:#09222d}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:linear-gradient(155deg,#0a202b,#071822);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 35px #0002}.card:hover{border-color:#286074}.card h3{margin:0 0 6px}.card p{color:var(--muted);font-size:.85rem;line-height:1.55}.source{border-left:3px solid var(--cyan);padding:12px 15px;background:#092430;color:#cfe8ed;border-radius:0 11px 11px 0;margin-top:14px}
+footer{padding:34px 0 50px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}}@media(max-width:620px){.wrap{padding:0 16px}.links{display:none!important}.hero{padding-top:45px}h1{letter-spacing:-3px}.controls,.cards{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr}.finder-result{grid-template-columns:1fr}.finder-main{grid-column:auto}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header><div class="wrap"><nav><div class="brand"><div class="brand-mark">🎣</div><div><span>Angler's</span> Planet Guide <small style="color:#7f9ba5">PRO / V3</small></div></div><div><a href="#finder">Setup Finder</a><a href="#database">Fish Database</a><a href="#setups">Setups</a><a href="#notes">Notes</a></div></nav></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Fishing Planet companion database</div>
+<h1>Fish → exact <span>setup</span> → bite window.</h1>
+<p>Version 2 turns the guide into a fish-first database. Search a species and get a recommended rod, reel, line, hook, bait/lure, location and time window in one row.</p>
+<div class="badges"><span class="badge">🐟 90+ fish records</span><span class="badge">🎣 Exact named tackle</span><span class="badge">🪱 Bait + lure</span><span class="badge">🕐 Time windows</span><span class="badge">🗺️ Location</span></div></div>
+<div class="hero-panel"><div class="eyebrow">QUICK START</div><h2>Don't know what to use?</h2><p>Use the <b>What should I use?</b> finder, choose your target fish, and get a complete starting rig.</p><div class="stat-grid"><div class="stat"><strong>40+</strong><small>fish setups</small></div><div class="stat"><strong>10</strong><small>data fields</small></div><div class="stat"><strong>∞</strong><small>tuning options</small></div></div></div></div></div></section>
+
+
+<section id="finder"><div class="wrap">
+<div style="background:linear-gradient(145deg,#12394b,#0a202d);border:1px solid #2a6277;border-radius:22px;padding:25px;box-shadow:0 16px 45px #0004">
+<div class="eyebrow">🎯 What should I use?</div>
+<h2 style="margin:7px 0 5px;font-size:2rem">Pick a fish. Get a setup.</h2>
+<p style="color:var(--muted);margin-top:0">Choose a target below and the guide will pull the matching rod, reel, line, hook, bait/lure, location and time from the database.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;max-width:760px"><select id="finderFish" class="select" style="max-width:520px;flex:1;min-width:260px"><option value="">Choose a fish…</option></select><button id="findSetup" class="select" style="width:auto;cursor:pointer;background:#39d5ff;color:#031019;font-weight:900;border:0;padding:13px 20px">🎣 Get My Setup</button></div>
+<div id="finderResult" style="margin-top:18px"></div>
+</div>
+</div></section>
+
+<section id="database"><div class="wrap">
+<div class="controls">
+<div class="search-box"><input id="q" class="input" autocomplete="off" placeholder="Search fish, rod, bait, location…"><div id="searchSuggestions" class="search-suggestions"></div></div>
+<select id="region" class="select"><option value="">All regions</option><option>North America</option><option>Europe</option><option>South America</option><option>Asia</option><option>Africa</option></select>
+<select id="style" class="select"><option value="">All methods</option><option>Float</option><option>Spinning</option><option>Bottom</option><option>Feeder</option><option>Saltwater</option></select>
+<select id="level" class="select"><option value="">Any level</option><option value="20">1–20</option><option value="40">21–40</option><option value="60">41–60</option><option value="99">61+</option></select>
+</div>
+<div class="count" style="margin-top:-8px">💡 Search works for bait/lures too — try <b>worm</b>, <b>corn</b>, <b>boilie</b>, <b>spoon</b>, <b>shad</b>, <b>cutbait</b>, or <b>minnow</b>.</div><div id="count" class="count"></div>
+<div class="table-wrap"><table class="table"><thead><tr>
+<th>Fish</th><th>Rod</th><th>Reel</th><th>Line</th><th>Hook</th><th>Bait / Lure</th><th>Location</th><th>Best time</th><th>Method</th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section id="setups"><div class="wrap"><h2>Core named setups</h2><div class="cards">
+<div class="card"><h3>Light Predator</h3><p><b>JigWinner 270</b> + <b>Prima 3500</b> + Fluoro 0.28 mm. A documented balanced setup for trout, walleye and occasional bass.</p></div>
+<div class="card"><h3>Heavy Spinning</h3><p><b>Thora 290</b> + <b>Exterminator 5500</b> + Fluoro 0.35 mm. Use as a starting heavy-spinning template and tune to the target.</p></div>
+<div class="card"><h3>Heavy Bottom</h3><p><b>Heavy Chaser 300</b> + <b>Ambusher 9000</b> + heavy braid. Built for large catfish, sturgeon and other powerful bottom fish.</p></div>
+<div class="card"><h3>Sport Feeder</h3><p><b>Big Alli 420 Sport</b> + <b>Big River 6000 Sport</b> + Braid 0.22 mm. Includes feeder hooks and maggot-style baits.</p></div>
+</div></div></section>
+
+<section id="notes"><div class="wrap"><h2>How to use the database</h2>
+<div class="source"><b>Important:</b> “Exact” here means a concrete recommended named setup, not a claim that one rig is universally optimal. Fishing Planet's bite behavior depends on weather, season, time, current, depth and structure, and the official wiki recommends using the in-game bite/forecast charts. Equipment values can also change after updates.</div>
+<div class="cards" style="margin-top:15px">
+<div class="card"><h3>🕐 Time</h3><p>Use the displayed window as your first test. For trophy/unique hunting, check the current in-game bite chart before spending a whole trip.</p></div>
+<div class="card"><h3>⚖️ Balance</h3><p>Keep rod, reel drag and line within sensible limits. The official guide specifically recommends balanced bait, hook, leader and target-fish sizing.</p></div>
+<div class="card"><h3>🎯 Change one thing</h3><p>If bites are poor, test depth, bait/lure, retrieve or location separately so you know what caused the improvement.</p></div>
+<div class="card"><h3>🔄 Updates</h3><p>This database is intentionally easy to edit. Add your own proven uni/trophy spots and update rows when patches change the meta.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">Fan-made Fishing Planet reference. Fishing Planet® and its content belong to their respective owners. Verify current in-game stats and bite charts after updates.</div></footer>
+
+<script>
+const D=[
+["Bluegill","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Worm","Morning / afternoon","North America","Float",1],
+["Crappie","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#8","Redworms","Morning / evening","North America","Float",1],
+["Pumpkinseed","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Bread","Morning / afternoon","North America","Float",1],
+["Common Shiner","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Bread","Morning / afternoon","North America","Float",1],
+["Largemouth Bass","Lone Star Lake","JigWinner 240","Prima 3000","Braid 0.16 mm","—","Mini Bass Jig","Morning / evening","North America","Spinning",1],
+["Channel Catfish","Lone Star Lake","Bottom 270","Breamer 3500","Mono 0.30 mm","#2","Pet Food / Cutbait","Evening / night","North America","Bottom",1],
+["Sauger","Emerald Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#1/0","Narrow Spoon 1/4 oz (7 g)","Evening / night","North America","Spinning",8],
+["Walleye","Emerald Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#1/0","Night Shad","Night","North America","Spinning",8],
+["Yellow Perch","Emerald Lake","JigWinner 240","Prima 3000","Fluoro 0.22 mm","#6","Small Jig / Worm","Morning / afternoon","North America","Spinning",8],
+["Rainbow Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#2","Natural Eggs / Spinner","Morning / evening","North America","Spinning",14],
+["Cutthroat Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#2","Natural Eggs / Spinner","Morning / evening","North America","Spinning",14],
+["Brown Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#2","Natural Eggs / Spinner","Dawn / dusk","North America","Spinning",14],
+["Bowfin","Mudwater River","JigWinner 270","Exterminator 4000","Braid 0.23 mm","—","Frog / Shad","Morning / evening","North America","Spinning",4],
+["Largemouth Bass","Mudwater River","JigWinner 270","Prima 3500","Braid 0.20 mm","—","Soft Plastic / Spinner","Morning / evening","North America","Spinning",4],
+["Pickerel","Mudwater River","JigWinner 270","Prima 3500","Braid 0.20 mm","—","Spoon / Shad","Morning / evening","North America","Spinning",4],
+["Drum","Mudwater River","Bottom 300","Breamer 4500","Mono 0.35 mm","#2","Nightcrawler","Evening / night","North America","Bottom",4],
+["Blue Catfish","Quanchkin Lake","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#1/0","Large Cutbait","Evening / night","North America","Bottom",26],
+["Flathead Catfish","Quanchkin Lake","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#4/0","Large Cutbait / Live Bait","Night","North America","Bottom",26],
+["Channel Catfish","Quanchkin Lake","Heavy Chaser 300","Ambusher 9000","Braid 0.28 mm","#2/0","Medium Cutbait","Evening / night","North America","Bottom",26],
+["Longnose Gar","Quanchkin Lake","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#2/0","Large Minnow / Cutbait","Morning / evening","North America","Bottom",26],
+["Striped Bass","San Joaquin Delta","Thora 290","Exterminator 5500","Fluoro 0.35 mm","—","Spoon / Shad","Morning / evening","North America","Spinning",34],
+["Salmon","San Joaquin Delta","Thora 290","Exterminator 5500","Fluoro 0.35 mm","#1/0","Spawn / Spoon","Morning / evening","North America","Spinning",34],
+["Steelhead","San Joaquin Delta","Thora 290","Exterminator 5500","Fluoro 0.35 mm","#1","Spawn / Spoon","Morning / evening","North America","Spinning",34],
+["Sturgeon","San Joaquin Delta","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#4/0","Large Cutbait","Evening / night","North America","Bottom",34],
+["Lake Trout","White Moose Lake","Thora 290","Exterminator 5500","Fluoro 0.35 mm","#1/0","Spoon / Jig","Morning / evening","North America","Spinning",30],
+["Northern Pike","White Moose Lake","Thora 290","Exterminator 5500","Braid 0.23 mm","—","Spoon / Jerkbait","Morning / evening","North America","Spinning",30],
+["Muskie","Saint-Croix Lake","Thora 290","Exterminator 5500","Braid 0.30 mm","—","Large Jerkbait / Spoon","Morning / evening","North America","Spinning",32],
+["Carp","Weeping Willow Fishery","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Boilie / Corn","Morning / evening","Europe","Feeder",50],
+["Mirror Carp","Weeping Willow Fishery","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Boilie / Corn","Morning / evening","Europe","Feeder",50],
+["Grass Carp","Weeping Willow Fishery","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Corn / Dough","Morning / afternoon","Europe","Feeder",50],
+["Bream","Ghent-Terneuzen Canal","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#6","Maggots / Bread","Morning / evening","Europe","Feeder",12],
+["Roach","Ghent-Terneuzen Canal","Big Alli 420 Sport","CrucianHunter 3500 SE","Mono 0.23 mm","#12","Maggots / Bread","Morning / afternoon","Europe","Feeder",12],
+["Zander","Ghent-Terneuzen Canal","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#1/0","Shad / Jig","Evening / night","Europe","Spinning",12],
+["Barbel","Tiber River","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Cheese / Worm","Morning / evening","Europe","Feeder",30],
+["Wels Catfish","Tiber River","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#4/0","Large Cutbait","Evening / night","Europe","Bottom",30],
+["Common Carp","Tiber River","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Corn / Boilie","Morning / evening","Europe","Feeder",30],
+["Peacock Bass","Amazonian Maze","Thora 290","Exterminator 5500","Braid 0.30 mm","—","Large Minnow / Jerkbait","Morning / evening","South America","Spinning",68],
+["Arapaima","Amazonian Maze","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#4/0","Large Live Bait","Morning / evening","South America","Bottom",68],
+["Piranha","Amazonian Maze","JigWinner 270","Exterminator 4000","Braid 0.23 mm","#1/0","Cutbait / Small Lure","Morning / afternoon","South America","Spinning",68],
+["Tigerfish","Congo River","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","—","Large Plug / Live Bait","Morning / evening","Africa","Spinning",80],
+["Swordfish","Noomaa Kuda Atholhu","Saltwater Trolling Rod","Big-game reel","Heavy braid","8/0+","Trolling lure / Live Bait","Morning / evening","Asia","Saltwater",90],
+["Black Marlin","Noomaa Kuda Atholhu","Heavy Saltwater Rod","Big-game reel","Heavy braid","10/0+","Large trolling lure","Morning / evening","Asia","Saltwater",90],
+
+["Bluegill","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#8","Cheese","Morning / afternoon","North America","Float",1],
+["Rainbow Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Cheese","Morning / evening","North America","Float",14],
+["Cutthroat Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Cheese","Morning / evening","North America","Float",14],
+["Brown Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Cheese","Dawn / dusk","North America","Float",14],
+["Channel Catfish","Lone Star Lake","Bottom 270","Breamer 3500","Mono 0.30 mm","#2","Cheese","Evening / night","North America","Bottom",1],
+["Channel Catfish","Quanchkin Lake","Heavy Chaser 300","Ambusher 9000","Braid 0.28 mm","#2/0","Cheese","Evening / night","North America","Bottom",26],
+["Blue Catfish","Quanchkin Lake","Heavy Chaser 300","Ambusher 9000","Braid 0.30 mm","#2/0","Cheese","Evening / night","North America","Bottom",26],
+["Brown Bullhead Catfish","Everglades","Bottom 270","Breamer 3500","Mono 0.30 mm","#2","Cheese","Night","North America","Bottom",18]
+,
+
+["Crappie","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Bread","Morning / afternoon","North America","Float",1],
+["Bluegill","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Bread","Morning / afternoon","North America","Float",1],
+["Pumpkinseed","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Bread","Morning / afternoon","North America","Float",1],
+["Common Shiner","Lone Star Lake","Telescopic 270","Prima 2500","Mono 0.16 mm","#10","Bread","Morning / afternoon","North America","Float",1],
+["Common Carp","Weeping Willow Fishery","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Bread","Morning / evening","Europe","Feeder",50],
+["Mirror Carp","Weeping Willow Fishery","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Bread","Morning / evening","Europe","Feeder",50],
+["Grass Carp","Weeping Willow Fishery","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2","Bread","Morning / afternoon","Europe","Feeder",50],
+["Thicklip Grey Mullet","Ghent-Terneuzen Canal","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#6","Bread","Morning / afternoon","Europe","Feeder",12],
+["Bighead Carp","Sander Baggersee Lake","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2/0","Bread","Early morning / late evening","Europe","Feeder",42],
+["Silver Carp","Sander Baggersee Lake","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#2/0","Bread","Early morning / late evening","Europe","Feeder",42],
+["Nile Tilapia","Congo River","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#6","Bread","Daytime","Africa","Feeder",75]
+,
+
+["Largemouth Bass","Neherrin River","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Shrimp","Morning / evening","North America","Float",10],
+["Smallmouth Bass","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Shrimp","Morning / evening","North America","Float",14],
+["Rainbow Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Shrimp","Morning / evening","North America","Float",14],
+["Brown Trout","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Shrimp","Dawn / dusk","North America","Float",14],
+["Salmon","San Joaquin Delta","Thora 290","Exterminator 5500","Fluoro 0.35 mm","#1/0","Shrimp","Morning / evening","North America","Spinning",34],
+["American Shad","Neherrin River","JigWinner 270","Prima 3500","Fluoro 0.28 mm","#6","Shrimp","Morning / evening","North America","Float",10],
+["Thicklip Grey Mullet","Ghent-Terneuzen Canal","Big Alli 420 Sport","Big River 6000 Sport","Braid 0.22 mm","#6","Shrimp","Morning / afternoon","Europe","Feeder",12],
+["European Eel","Ghent-Terneuzen Canal","Bottom 300","Breamer 4500","Mono 0.35 mm","#4","Shrimp","Evening / night","Europe","Bottom",12],
+["Greater Amberjack","Kaiji No Ri","Heavy Saltwater Rod","Big-game reel","Heavy braid","#14/0","Shrimp / Gulf Shrimp","Morning / evening","Asia","Saltwater",83],
+["Giant Trevally","Kaiji No Ri","Heavy Saltwater Rod","Big-game reel","Heavy braid","#14/0","Shrimp / Gulf Shrimp","Morning / evening","Asia","Saltwater",83],
+["Narrow-Barred Mackerel","Kaiji No Ri","Heavy Saltwater Rod","Big-game reel","Heavy braid","#14/0","Shrimp / Gulf Shrimp","Morning / evening","Asia","Saltwater",83],
+["Japanese Amberjack","Kaiji No Ri","Heavy Saltwater Rod","Big-game reel","Heavy braid","#14/0","Shrimp / Gulf Shrimp","Morning / evening","Asia","Saltwater",83],
+["Japanese Jack Mackerel","Kaiji No Ri","Saltwater Rod","Saltwater reel","Heavy braid","#6","Shrimp / Gulf Shrimp","Morning / afternoon","Asia","Saltwater",83],
+["Bonefish","Noomaa Kuda Atholhu","Saltwater Rod","Saltwater reel","Heavy braid","#1/0","Gulf Shrimp","Morning / afternoon","Asia","Saltwater",94],
+["Flounder","Noomaa Kuda Atholhu","Saltwater Bottom Rod","Saltwater reel","Heavy braid","#1/0","Gulf Shrimp","Morning / evening","Asia","Saltwater",94],
+["Permit","Noomaa Kuda Atholhu","Saltwater Bottom Rod","Saltwater reel","Heavy braid","#1/0","Gulf Shrimp","Morning / evening","Asia","Saltwater",94],
+["Red Drum","Noomaa Kuda Atholhu","Saltwater Bottom Rod","Saltwater reel","Heavy braid","#1/0","Gulf Shrimp","Morning / evening","Asia","Saltwater",94],
+["Common Snook","Noomaa Kuda Atholhu","Saltwater Rod","Saltwater reel","Heavy braid","#1/0","Gulf Shrimp","Morning / evening","Asia","Saltwater",94],
+["Gafftopsail Catfish","Noomaa Kuda Atholhu","Saltwater Bottom Rod","Saltwater reel","Heavy braid","#1/0","Gulf Shrimp","Evening / night","Asia","Saltwater",94]
+,
+["Spotted Bass","Lone Star Lake","JigWinner 240","Prima 3000","Fluoro 0.22 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",1],
+["Largemouth Bass","Mudwater River","JigWinner 270","Prima 3500","Braid 0.20 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",4],
+["Smallmouth Bass","Falcon Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",14],
+["Largemouth Bass","Neherrin River","JigWinner 270","Prima 3500","Braid 0.20 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",10],
+["Smallmouth Bass","Neherrin River","JigWinner 270","Prima 3500","Fluoro 0.28 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",10],
+["Largemouth Bass","Rocky Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",20],
+["Smallmouth Bass","Rocky Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",20],
+["Rainbow Trout","Rocky Lake","JigWinner 270","Prima 3500","Fluoro 0.28 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",20],
+["Largemouth Bass","Everglades","JigWinner 270","Exterminator 5500","Braid 0.23 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",46],
+["Peacock Bass","Everglades","Thora 290","Exterminator 5500","Braid 0.30 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",46],
+["Smallmouth Bass","Saint-Croix Lake","JigWinner 270","Exterminator 4000","Fluoro 0.28 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",30],
+["Largemouth Bass","Saint-Croix Lake","JigWinner 270","Exterminator 4000","Braid 0.23 mm","Mini Bass Jig 1/3 oz #2","Mini Bass Jig","Morning / evening","North America","Spinning",30],
+["Sailfish","Noomaa Kuda Atholhu","Heavy Saltwater Rod","Big-game reel","Heavy braid","8/0+","Trolling lure","Morning / afternoon","Asia","Saltwater",90]
+];
+
+function row(x){
+return `<tr><td><div class="fish">${x[0]}</div><div class="sub">Level ${x[10]}</div></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td><td><span class="good">${x[6]}</span></td><td>${x[1]}<div class="sub">${x[8]}</div></td><td><span class="time">${x[7]}</span></td><td><span class="pill">${x[9]}</span></td></tr>`;
+}
+function normalize(v){
+  return String(v ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g,"")
+    .replace(/[–—]/g,"-")
+    .trim();
+}
+function render(){
+  const q=normalize(document.getElementById("q").value);
+  const r=document.getElementById("region").value;
+  const s=document.getElementById("style").value;
+  const l=document.getElementById("level").value;
+
+  const out=D.filter(x=>{
+    // Search every visible database field, including bait/lure.
+    const searchable=[
+      x[0], // fish
+      x[1], // location
+      x[2], // rod
+      x[3], // reel
+      x[4], // line
+      x[5], // hook
+      x[6], // bait/lure
+      x[7], // time
+      x[8], // region
+      x[9], // method
+      x[10] // level
+    ].map(normalize).join(" ");
+    const levelOK=!l || (l=="20"?x[10]<=20:l=="40"?x[10]>20&&x[10]<=40:l=="60"?x[10]>40&&x[10]<=60:x[10]>60);
+    return (!q || searchable.includes(q)) &&
+           (!r || x[8]===r) &&
+           (!s || x[9]===s) &&
+           levelOK;
+  });
+
+  document.getElementById("count").textContent=`Showing ${out.length} of ${D.length} fish setup records`;
+  document.getElementById("rows").innerHTML=out.map(row).join("") ||
+    `<tr><td colspan="9">No matches. Try a fish, bait/lure, rod, reel, location or time such as "worm", "corn", "spoon" or "night".</td></tr>`;
+}
+const finder=document.getElementById("finderFish");
+[...new Set(D.map(x=>x[0]))].sort().forEach(f=>finder.insertAdjacentHTML("beforeend",`<option>${f}</option>`));
+function showFinder(){
+ const fish=finder.value, box=document.getElementById("finderResult");
+ if(!fish){box.innerHTML=`<div class="finder-note">Pick a fish above to see the recommended setup.</div>`;return;}
+ const matches=D.filter(x=>x[0]===fish);
+ const x=matches[0];
+ box.innerHTML=`<div class="finder-main"><h3>🎣 ${x[0]}</h3><div class="finder-note">Your recommended starting setup is ready. ${matches.length>1?`There are ${matches.length} database entries for this fish; the first matching setup is shown here.`:""}</div></div>
+ <div class="finder-item"><b>Rod</b><span>${x[2]}</span></div>
+ <div class="finder-item"><b>Reel</b><span>${x[3]}</span></div>
+ <div class="finder-item"><b>Line</b><span>${x[4]}</span></div>
+ <div class="finder-item"><b>Hook</b><span>${x[5]}</span></div>
+ <div class="finder-item"><b>Bait / Lure</b><span class="good">${x[6]}</span></div>
+ <div class="finder-item"><b>Location</b><span>${x[1]} · ${x[8]}</span></div>
+ <div class="finder-item"><b>Best time</b><span class="time">${x[7]}</span></div>
+ <div class="finder-item"><b>Method / level</b><span>${x[9]} · Level ${x[10]}</span></div>`;
+}
+finder.addEventListener("change",showFinder); document.getElementById("findSetup").addEventListener("click",showFinder);
+const suggestionBox=document.getElementById("searchSuggestions");
+function updateSuggestions(){
+  const q=normalize(document.getElementById("q").value);
+  if(!q){suggestionBox.style.display="none";suggestionBox.innerHTML="";return;}
+  const terms=[];
+  D.forEach(x=>[x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9]].forEach(v=>{
+    if(normalize(v).includes(q)&&!terms.some(t=>normalize(t)===normalize(v)))terms.push(String(v));
+  }));
+  const results=terms.slice(0,10);
+  const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+  suggestionBox.innerHTML=results.length?results.map(v=>`<div class="search-suggestion" data-value="${esc(v)}"><strong>${esc(v).replace(re,"<mark>$1</mark>")}</strong><small>match</small></div>`).join(""):`<div class="search-suggestion"><small>No matching items</small></div>`;
+  suggestionBox.style.display="block";
+  suggestionBox.querySelectorAll("[data-value]").forEach(el=>el.addEventListener("click",()=>{
+    document.getElementById("q").value=el.dataset.value;
+    suggestionBox.style.display="none";
+    render();
+  }));
+}
+const searchInput=document.getElementById("q");
+searchInput.addEventListener("input",()=>{render();updateSuggestions();});
+searchInput.addEventListener("focus",updateSuggestions);
+document.addEventListener("click",e=>{if(!e.target.closest(".search-box"))suggestionBox.style.display="none";});
+["region","style","level"].forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",render);el.addEventListener("change",render);});
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</body>
+</html>
